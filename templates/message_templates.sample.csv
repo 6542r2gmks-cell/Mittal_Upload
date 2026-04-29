@@ -1,0 +1,6 @@
+template_key,channel,subject,body,active
+quote_reply,email,"Your trash can cleaning quote","Hi {{customer_name}}, thanks for reaching out. Based on {{bin_count}} bin(s) at {{service_address}}, the price would be {{quoted_price}} per visit. I can schedule you for {{scheduled_date}} if that works.",1
+booking_confirmation,email,"Trash can cleaning scheduled","Hi {{customer_name}}, you are scheduled for {{scheduled_date}} during the {{service_window}} window. Please leave {{bin_count}} bin(s) accessible at {{service_address}}.",1
+service_completed,email,"Your bins have been cleaned","Hi {{customer_name}}, your trash can cleaning service is complete. Amount due: {{amount_due}}. Thank you for your business.",1
+payment_followup,email,"Payment reminder for trash can cleaning","Hi {{customer_name}}, this is a friendly reminder that {{amount_due}} is still due for your {{scheduled_date}} service. Thank you.",1
+weather_delay,email,"Service delay notice","Hi {{customer_name}}, weather or route conditions delayed today's cleaning. I will follow up with the new service time shortly.",1

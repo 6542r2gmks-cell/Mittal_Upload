@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.sqlite
+data/private/
+data/imports/private/
+data/exports/private/
+logs/*.log
+photos/private/
+.DS_Store

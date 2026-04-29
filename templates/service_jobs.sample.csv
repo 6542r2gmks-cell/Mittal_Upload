@@ -1,0 +1,4 @@
+customer_name,email,service_street,service_city,service_state,service_postal_code,scheduled_date,service_window,route_order,job_type,status,bin_count,quoted_price,final_price,payment_status,crew_notes
+Jordan Miller,jordan@example.com,101 Maple St,Springfield,IL,62701,2026-05-05,morning,1,recurring,scheduled,2,30,,unpaid,"Bins beside garage"
+Riverside HOA,board@examplehoa.com,500 Riverside Dr,Springfield,IL,62704,2026-05-07,afternoon,2,initial_deep_clean,quoted,18,220,,unpaid,"Confirm board approval before service"
+Acme Auto Shop,manager@acme.example,220 Industrial Way,Springfield,IL,62703,2026-05-04,morning,3,one_time,requested,4,65,,unpaid,"Check access to service bay"

@@ -1,0 +1,6 @@
+service_name,job_type,frequency,base_bin_count,base_price,extra_bin_price,notes
+One-time cleaning,one_time,none,2,45,10,Good for new or occasional customers
+Monthly residential,recurring,monthly,2,30,8,Standard residential recurring service
+Biweekly residential,recurring,biweekly,2,25,7,Discounted recurring service
+Initial deep clean,initial_deep_clean,none,2,60,12,For heavily soiled bins or first visit
+Commercial small,recurring,monthly,4,65,10,Small commercial account starting point
