@@ -1,7 +1,5 @@
 # Business Requirements Worksheet
 
-Fill this out before asking Codex for major code changes.
-
 ## Business Basics
 
 - Business name:
@@ -11,19 +9,7 @@ Fill this out before asking Codex for major code changes.
 - Main phone:
 - Website or booking page:
 
-## Customer Types
-
-Which customer types do you serve?
-
-- Residential:
-- HOA/community:
-- Commercial:
-- Municipal:
-- Other:
-
 ## Services
-
-List each service you sell.
 
 | Service name | Description | Typical price | Notes |
 | --- | --- | ---: | --- |
@@ -35,25 +21,25 @@ List each service you sell.
 
 ## Pricing Rules
 
-- Is pricing per bin, per visit, per subscription, or custom?
-- Do you charge extra for more than 2 bins?
-- Do you charge travel fees?
-- Do you charge for first-time deep cleaning?
-- Do HOA/commercial customers get different pricing?
-- Are taxes tracked in the CRM?
+- Pricing per bin, per visit, subscription, or custom?
+- Extra charge for more than two bins?
+- Travel fees?
+- First-time deep-clean fee?
+- HOA/commercial pricing?
+- Taxes tracked in CRM?
 
 ## Scheduling Rules
 
 - Normal service days:
 - Normal service hours:
-- Preferred route grouping method: neighborhood, ZIP code, city, manual order, other
-- Do customers choose a date or do you assign route days?
-- Do you need recurring schedules?
-- How far ahead should the CRM show upcoming jobs?
+- Route grouping: neighborhood, ZIP, city, manual order, other
+- Do customers choose dates or are route days assigned?
+- Recurring schedules needed?
+- How far ahead should upcoming jobs show?
 
 ## Job Statuses
 
-Recommended statuses:
+Recommended:
 
 - requested
 - quoted
@@ -65,13 +51,9 @@ Recommended statuses:
 - no_show
 - needs_followup
 
-Add or remove statuses here:
-
-- 
-
 ## Customer Lifecycle Statuses
 
-Recommended statuses:
+Recommended:
 
 - lead
 - quoted
@@ -81,22 +63,15 @@ Recommended statuses:
 - cancelled
 - do_not_contact
 
-Add or remove statuses here:
-
-- 
-
 ## Payment Tracking
 
-- Payment methods accepted:
+- Payment methods:
 - Payment processor:
 - Invoice tool:
-- Should the CRM track unpaid jobs manually?
-- Should the CRM generate payment reminder drafts?
-- Any deposit/prepay rules?
+- Track unpaid jobs manually?
+- Generate payment reminder drafts?
 
 ## Messages Needed
-
-Check messages the CRM should help draft:
 
 - Quote reply:
 - Booking confirmation:
@@ -107,9 +82,7 @@ Check messages the CRM should help draft:
 - Subscription renewal:
 - Win-back/reactivation:
 
-## Data You Already Have
-
-Where are existing customer records?
+## Existing Data
 
 - Spreadsheet:
 - Google Contacts:
@@ -117,27 +90,4 @@ Where are existing customer records?
 - Payment processor export:
 - Paper notes:
 - Other:
-
-What fields are available?
-
-- Name:
-- Email:
-- Phone:
-- Address:
-- Service frequency:
-- Price:
-- Last service date:
-- Payment status:
-- Notes:
-
-## Nice-To-Have Later
-
-- SMS integration:
-- Online booking:
-- Stripe/Square/QuickBooks integration:
-- Route map:
-- Photo upload:
-- Customer portal:
-- Multi-user login:
-- Hosted version:
 

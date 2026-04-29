@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fueling Curiosity Outreach Workspace</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="workspace-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="mobile-only" style="padding: 16px; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--border);">
+        <button class="btn ghost" id="navCloseBtn" type="button">Close Menu ✕</button>
+      </div>
+      <div class="brand-card">
+        <div class="eyebrow">Fueling Curiosity</div>
+        <h1>Outreach Workspace</h1>
+        <p>Discover distributors, draft personal outreach, and verify real responses from one operator-first workspace.</p>
+        <div class="hero-meta" id="heroMeta">Loading workspace health...</div>
+      </div>
+      <div class="sidebar-group">
+        <div class="section-label">Operator Lanes</div>
+        <div class="module-list" id="primaryModuleList"></div>
+      </div>
+      <details class="sidebar-more">
+        <summary>More</summary>
+        <div class="module-list" id="secondaryModuleList"></div>
+      </details>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="topbar card">
+        <div class="topbar-main">
+          <div>
+            <div class="eyebrow" id="moduleEyebrow">Operator lane</div>
+            <h2 id="moduleTitle">Pipeline</h2>
+            <p id="moduleDescription">Loading workspace...</p>
+          </div>
+          <button class="btn ghost mobile-only" id="navToggleBtn" type="button">Menu</button>
+        </div>
+        <div class="kpi-strip" id="statsGrid"></div>
+        <div class="action-bar" id="topActionBar">
+          <button class="btn primary" id="syncWorkspaceBtn">Sync Workspace</button>
+          <button class="btn" id="rebuildDraftsBtn">Rebuild Drafts</button>
+          <button class="btn" id="stageApprovedBtn">Stage Ready Drafts</button>
+          <button class="btn" id="restageDraftsBtn">Restage Current Batch</button>
+          <details class="action-overflow" id="syncAdvancedControls">
+            <summary>Advanced Sync</summary>
+            <div class="overflow-actions">
+              <button class="btn secondary" id="syncSentBtn" type="button">Sync Sent</button>
+              <button class="btn secondary" id="syncInboxBtn" type="button">Sync Inbox</button>
+            </div>
+          </details>
+        </div>
+        <div class="sync-status-card" id="syncStatusCard" hidden>
+          <div class="sync-status-head">
+            <div>
+              <div class="section-label">Workspace Sync</div>
+              <div class="sync-status-title" id="syncStatusTitle">Idle</div>
+            </div>
+            <div class="pill light" id="syncStatusPill">idle</div>
+          </div>
+          <div class="sync-status-meta" id="syncStatusMeta">No sync has been run yet.</div>
+          <div class="sync-status-steps" id="syncStatusSteps"></div>
+        </div>
+          <div class="workspace-alerts">
+            <div class="hint" id="draftWarningHint">Checking local versus IMAP draft state...</div>
+            <div class="hint" id="discoveryHint">Discovery diagnostics will appear here after a run.</div>
+          </div>
+        </header>
+
+      <section class="workspace-grid">
+        <section class="card workspace-card">
+          <div class="workspace-toolbar">
+            <div class="toolbar-group">
+              <input type="search" id="searchBox" placeholder="Search current queue">
+              <select id="decisionFilter">
+                <option value="">All decisions</option>
+                <option value="SEND">SEND</option>
+                <option value="REVIEW">REVIEW</option>
+                <option value="HOLD">HOLD</option>
+              </select>
+              <select id="stageFilter">
+                <option value="">All stages</option>
+                <option value="new">new</option>
+                <option value="sent_first_touch">sent_first_touch</option>
+                <option value="followup_due">followup_due</option>
+                <option value="followup_queued">followup_queued</option>
+                <option value="replied">replied</option>
+                <option value="suppressed">suppressed</option>
+                <option value="closed">closed</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn" id="selectVisibleBtn">Select Visible</button>
+              <button class="btn" id="selectApprovedBtn">Select Ready To Stage</button>
+              <button class="btn" id="clearSelectionBtn">Clear Selection</button>
+              <button class="btn" id="batchReviewBtn">Move To Review</button>
+              <button class="btn" id="batchHoldBtn">Hold</button>
+              <button class="btn" id="batchArchiveBtn">Archive</button>
+              <button class="btn" id="batchQueueBtn">Return To Queue</button>
+              <button class="btn primary" id="approveAndStageSelectedBtn">Approve & Stage Selected</button>
+            </div>
+            <div class="toolbar-meta" id="tableCount">0 rows</div>
+          </div>
+          <div class="module-workbench" id="discoveryWorkbench" hidden>
+            <div class="workbench-grid">
+              <div class="workbench-panel">
+                <div class="section-label">Discovery Controls</div>
+                <div class="stack discovery-controls">
+                  <div class="detail-grid compact discovery-topline">
+                    <div>
+                      <label class="field-label" for="discoverSourceType">Source type</label>
+                        <select id="discoverSourceType">
+                          <option value="museums">museums</option>
+                          <option value="publications">publications</option>
+                          <option value="influencers">influencers</option>
+                          <option value="educators">educators</option>
+                          <option value="advocacy">advocacy</option>
+                          <option value="government">government</option>
+                        </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="discoverCuratedSource">Curated source</label>
+                      <select id="discoverCuratedSource">
+                        <option value="">Loading sources...</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="discoverBox">Optional manual seed URLs</label>
+                    <textarea id="discoverBox" placeholder="One website or contact URL per line to inspect alongside the curated source."></textarea>
+                  </div>
+                  <div class="detail-actions compact-actions">
+                    <button class="btn primary" id="discoverBtn">Run Discovery</button>
+                    <button class="btn" id="autoReviewDiscoveryBtn">Auto Review Visible</button>
+                    <button class="btn" id="dailyRefillBtn">Run Daily Refill</button>
+                    <button class="btn" id="discoverDeeperBtn">Run Deeper</button>
+                    <button class="btn" id="openPromotedNoDraftBtn" type="button">Open Promoted / No Draft</button>
+                    <button class="btn" id="reuseLatestDiscoveryBtn">Recent Runs</button>
+                  </div>
+                  <label class="toggle-line" hidden>
+                    <input id="includeDiscardedToggle" type="checkbox">
+                    <span>Show discarded candidates in the queue</span>
+                  </label>
+                </div>
+              </div>
+              <div class="workbench-panel">
+                <div class="section-label">Recent Discovery Runs</div>
+                <div class="detail-grid compact discovery-run-tools">
+                  <div>
+                    <label class="field-label" for="recentRunSelect">Recent runs</label>
+                    <select id="recentRunSelect">
+                      <option value="">No runs loaded</option>
+                    </select>
+                  </div>
+                  <div class="align-end">
+                    <button class="btn" id="loadRecentRunBtn">Load Selected Run</button>
+                  </div>
+                </div>
+                <div class="run-summary-grid" id="discoveryRunCards"></div>
+                <div class="run-table" id="discoveryRunsTable"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lane-focus-card" id="todayQueueFocus" hidden>
+            <div class="lane-focus-head">
+              <div>
+                <div class="section-label">Today Queue Focus</div>
+                <div class="lane-focus-title">Work the next best actions in order</div>
+              </div>
+              <div class="lane-focus-subtitle" id="todayQueueFocusMeta">Loading queue slices...</div>
+            </div>
+            <div class="lane-focus-grid" id="todayQueueFocusGrid"></div>
+          </div>
+          <div class="lane-focus-card" id="responseAuditCard" hidden>
+            <div class="lane-focus-head">
+              <div>
+                <div class="section-label">Reply Audit</div>
+                <div class="lane-focus-title">Work only the replies that deserve operator attention</div>
+              </div>
+              <div class="lane-focus-subtitle" id="responseAuditMeta">Loading reply audit summary...</div>
+            </div>
+            <div class="lane-focus-grid" id="responseAuditGrid"></div>
+          </div>
+          <div class="table-wrap" id="tableWrap"></div>
+        </section>
+
+        <aside class="card detail-card">
+          <div class="detail-head">
+            <div>
+              <div class="section-label">Lead Review</div>
+              <div class="detail-title" id="detailTitle">No selection</div>
+            </div>
+            <div class="pill light" id="selectedStage">No selection</div>
+          </div>
+          <div class="detail-tabs">
+            <button class="detail-tab active" data-tab="overview">Overview</button>
+            <button class="detail-tab" data-tab="draft">Draft</button>
+            <button class="detail-tab" data-tab="timeline">Timeline</button>
+            <button class="detail-tab" data-tab="actions">Actions</button>
+          </div>
+
+          <div class="detail-panel active" data-panel="overview">
+              <div class="stack">
+                <div class="detail-checklist" id="detailChecklist"></div>
+                <div class="bounce-banner" id="bounceBanner" hidden></div>
+                <div class="detail-edit-shell lead-email-shell" id="leadEmailShell">
+                  <div class="detail-shell-head">
+                    <div>
+                      <div class="section-label">Lead Email</div>
+                      <div class="inline-help" id="leadEmailHint">Paste a better email here or load one from alternate organization emails, then apply the change.</div>
+                    </div>
+                  </div>
+                  <div class="lead-email-current" id="leadEmailCurrentMeta">No lead selected.</div>
+                  <div class="detail-grid compact lead-email-grid">
+                    <div>
+                      <label class="field-label" for="leadEmailQuickBox">Selected email</label>
+                      <input id="leadEmailQuickBox" type="email" placeholder="name@example.org">
+                    </div>
+                    <div class="merge-action">
+                      <button class="btn primary" id="applyLeadEmailBtn" type="button">Apply Email Change</button>
+                    </div>
+                  </div>
+                  <div class="detail-grid compact lead-email-grid">
+                    <div>
+                      <label class="field-label" for="alternateEmailSelect">Alternate org emails</label>
+                      <select id="alternateEmailSelect">
+                        <option value="">No alternate email loaded</option>
+                      </select>
+                    </div>
+                    <div class="merge-action">
+                      <button class="btn" id="useAlternateEmailBtn">Use Selected Email</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-edit-shell workflow-helper-shell" id="contactFormHelperShell" hidden>
+                  <div class="detail-shell-head">
+                    <div>
+                      <div class="section-label">Contact Form Helper</div>
+                      <div class="inline-help" id="contactFormHelperMeta">This lead does not currently use the contact-form workflow.</div>
+                    </div>
+                  </div>
+                  <div class="detail-grid compact">
+                    <div>
+                      <label class="field-label" for="contactFormValidationBox">Validation page</label>
+                      <input id="contactFormValidationBox" type="url" readonly>
+                    </div>
+                    <div>
+                      <label class="field-label" for="contactFormLastBox">Last manual submission</label>
+                      <input id="contactFormLastBox" type="text" readonly>
+                    </div>
+                    <div>
+                      <label class="field-label" for="contactFormAssistBox">Last assisted open</label>
+                      <input id="contactFormAssistBox" type="text" readonly>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-edit-shell deal-tracker-shell" id="dealTrackerShell" hidden>
+                  <div class="detail-shell-head">
+                    <div>
+                      <div class="section-label">Sales Tracker</div>
+                      <div class="inline-help">Keep the live sales state here so we can tell interest from actual movement.</div>
+                    </div>
+                  </div>
+                  <div class="detail-grid compact">
+                    <div>
+                      <label class="field-label" for="dealStageBox">Stage</label>
+                      <select id="dealStageBox">
+                        <option value="new">new</option>
+                        <option value="review_copy_requested">review_copy_requested</option>
+                        <option value="sample_sent">sample_sent</option>
+                        <option value="po_received">po_received</option>
+                        <option value="reorder_opportunity">reorder_opportunity</option>
+                        <option value="follow_on_opportunity">follow_on_opportunity</option>
+                        <option value="closed_lost">closed_lost</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="dealNextActionBox">Next sales action</label>
+                      <input id="dealNextActionBox" type="text" placeholder="Send sample invoice follow-up">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="dealNotesBox">Sales notes</label>
+                    <textarea id="dealNotesBox" placeholder="PO expected next week, wants educator bundle pricing."></textarea>
+                  </div>
+                  <div class="detail-actions compact-actions">
+                    <button class="btn" id="saveDealTrackerBtn" type="button">Save Sales Tracker</button>
+                  </div>
+                </div>
+                <div class="detail-grid" id="detailSummary"></div>
+                <div class="detail-actions sticky-actions compact-actions discovery-sticky-actions">
+                  <div class="sticky-action-cluster">
+                    <div class="section-label">Discovery actions</div>
+                    <div class="detail-actions compact-actions">
+                      <button class="btn primary" id="promoteCandidateBtn">Promote Candidate</button>
+                      <button class="btn" id="markContactFormBtn">Mark Contact Form</button>
+                      <button class="btn" id="shortlistCandidateBtn">Mark Ready</button>
+                      <button class="btn" id="reviewCandidateBtn">Mark Reviewed</button>
+                      <button class="btn" id="deferCandidateBtn">Retry Later</button>
+                      <button class="btn" id="rejectCandidateBtn">Mark Junk</button>
+                    </div>
+                  </div>
+                  <div class="sticky-action-cluster">
+                    <div class="section-label">Lead tools</div>
+                    <div class="detail-actions compact-actions">
+                      <button class="btn" id="openSourceBtn">Open Website</button>
+                      <button class="btn" id="copyOutreachBtn">Copy Email</button>
+                      <button class="btn" id="copyWebsiteBtn">Copy Website</button>
+                      <button class="btn" id="saveContactBtn">Save Contact</button>
+                      <button class="btn" id="addOrgContactBtn">Add Another Contact</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="detail-edit-shell">
+                  <div class="detail-edit-shell add-contact-shell" id="addContactShell" hidden>
+                    <div class="detail-shell-head">
+                      <div>
+                        <div class="section-label">Add Another Contact</div>
+                        <div class="inline-help">Type the new science, department, or outreach contact here. This creates a new discovery lead and does not overwrite the selected contact.</div>
+                      </div>
+                      <button class="btn" id="cancelAddOrgContactBtn" type="button">Cancel</button>
+                    </div>
+                    <div class="detail-grid compact">
+                      <div>
+                        <label class="field-label" for="addOrganizationBox">Organization</label>
+                        <input id="addOrganizationBox" type="text" readonly>
+                      </div>
+                      <div>
+                        <label class="field-label" for="addSourceUrlBox">Validation page</label>
+                        <input id="addSourceUrlBox" type="url" placeholder="Paste the exact staff or contact page URL">
+                      </div>
+                    </div>
+                    <div class="detail-grid compact">
+                      <div>
+                        <label class="field-label" for="addContactNameBox">New contact name</label>
+                        <input id="addContactNameBox" type="text" placeholder="Kelly Suarez">
+                      </div>
+                      <div>
+                        <label class="field-label" for="addContactEmailBox">New contact email</label>
+                        <input id="addContactEmailBox" type="email" placeholder="kelly.suarez@example.org">
+                      </div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="addContactNotesBox">Why this contact belongs here</label>
+                      <textarea id="addContactNotesBox" placeholder="Science Coordinator - Elementary"></textarea>
+                    </div>
+                    <div class="detail-actions compact-actions">
+                      <button class="btn primary" id="createOrgContactBtn" type="button">Create Org Contact</button>
+                    </div>
+                  </div>
+                  <div class="detail-shell-head">
+                    <div>
+                      <div class="section-label">Edit Selected Contact</div>
+                      <div class="inline-help">Use the full-save button when you change multiple fields like name, notes, category, or validation page.</div>
+                    </div>
+                  </div>
+                  <div class="detail-grid compact">
+                    <div>
+                      <label class="field-label" for="contactNameBox">Contact name</label>
+                      <input id="contactNameBox" type="text">
+                    </div>
+                  <div>
+                    <label class="field-label" for="organizationBox">Organization</label>
+                    <input id="organizationBox" type="text">
+                  </div>
+                </div>
+                <div class="detail-grid compact">
+                  <div>
+                    <label class="field-label" for="contactEmailBox">Email</label>
+                    <input id="contactEmailBox" type="email">
+                  </div>
+                  <div>
+                    <label class="field-label" for="sourceUrlBox">Validation page</label>
+                    <input id="sourceUrlBox" type="url">
+                  </div>
+                </div>
+                <div class="detail-grid compact">
+                  <div>
+                    <label class="field-label" for="categoryBox">Category</label>
+                    <input id="categoryBox" type="text">
+                  </div>
+                  <div>
+                    <label class="field-label" for="subcategoryBox">Subcategory</label>
+                    <input id="subcategoryBox" type="text">
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="contactNotesBox">Contact notes</label>
+                  <textarea id="contactNotesBox"></textarea>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="reasonBox">Notes</label>
+                <textarea id="reasonBox"></textarea>
+              </div>
+              </div>
+            </div>
+
+          <div class="detail-panel" data-panel="draft">
+            <div class="stack">
+              <div class="draft-workflow-banner" id="draftWorkflowBanner" hidden></div>
+              <div>
+                <label class="field-label" for="draftSubjectBox">Draft subject</label>
+                <input id="draftSubjectBox" type="text">
+              </div>
+              <div>
+                <label class="field-label" for="draftBodyBox">Draft body</label>
+                <textarea id="draftBodyBox" class="tall"></textarea>
+              </div>
+              <div class="detail-actions">
+                <button class="btn" id="previewDraftBtn">Build Draft</button>
+                <button class="btn" id="regenerateDraftBtn">Regenerate Draft</button>
+                <button class="btn" id="startFormAssistBtn" type="button">Open Form + Copy Pack</button>
+                <button class="btn" id="autoSubmitFormBtn" type="button">Auto Submit Form</button>
+                <button class="btn primary" id="saveAndStageDraftBtn">Save & Stage Draft</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-panel" data-panel="timeline">
+            <pre class="timeline-box" id="timelineBox">Select a record to inspect the timeline.</pre>
+          </div>
+
+          <div class="detail-panel" data-panel="actions">
+            <div class="stack">
+              <div class="detail-grid compact">
+                <div>
+                  <label class="field-label" for="overrideDecision">Decision</label>
+                  <select id="overrideDecision">
+                    <option value="SEND">SEND</option>
+                    <option value="REVIEW">REVIEW</option>
+                    <option value="HOLD">HOLD</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="replyOutcome">Reply outcome</label>
+                  <select id="replyOutcome">
+                    <option value="">Unchanged</option>
+                    <option value="positive">positive</option>
+                    <option value="neutral">neutral</option>
+                    <option value="declined">declined</option>
+                    <option value="needs_followup">needs_followup</option>
+                    <option value="closed">closed</option>
+                  </select>
+                </div>
+              </div>
+              <div class="detail-grid compact">
+                <div>
+                  <label class="field-label" for="followupDueBox">Follow-up due</label>
+                  <input id="followupDueBox" type="date">
+                </div>
+                <div>
+                  <label class="field-label" for="nextActionBox">Next action</label>
+                  <input id="nextActionBox" type="text">
+                </div>
+              </div>
+              <div class="detail-actions">
+                <button class="btn" id="saveOverrideBtn">Save Decision</button>
+                <button class="btn" id="clearOverrideBtn">Clear Override</button>
+                <button class="btn" id="suppressBtn">Suppress</button>
+                <button class="btn" id="unsuppressBtn">Unsuppress</button>
+              </div>
+              <div class="detail-grid compact">
+                <div>
+                  <label class="field-label" for="responseReviewContactBox">Remap to contact id</label>
+                  <input id="responseReviewContactBox" type="number" min="1">
+                </div>
+                <div>
+                  <label class="field-label" for="responseReviewThreadBox">Remap to thread id</label>
+                  <input id="responseReviewThreadBox" type="number" min="1">
+                </div>
+              </div>
+              <div class="detail-actions">
+                <button class="btn" id="confirmResponseMatchBtn">Confirm Match</button>
+                <button class="btn" id="remapResponseMatchBtn">Remap Match</button>
+                <button class="btn" id="rejectResponseMatchBtn">Mark Unmatched</button>
+              </div>
+              <div class="detail-actions">
+                <button class="btn" id="removeDraftBtn">Remove From Draft Queue</button>
+                <button class="btn" id="moveToReviewBtn">Move To Review</button>
+                <button class="btn" id="holdDraftBtn">Hold</button>
+                <button class="btn" id="markBouncedBtn">Mark Bounced</button>
+                <button class="btn" id="returnToQueueBtn">Return To Queue</button>
+                <button class="btn" id="archiveDraftBtn">Archive Draft</button>
+              </div>
+              <div class="detail-grid compact">
+                <div>
+                  <label class="field-label" for="manualChannel">Channel</label>
+                  <select id="manualChannel">
+                    <option value="contact_form">contact_form</option>
+                    <option value="manual_email">manual_email</option>
+                    <option value="linkedin">linkedin</option>
+                    <option value="phone">phone</option>
+                    <option value="other">other</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="manualStatus">Status</label>
+                  <select id="manualStatus">
+                    <option value="submitted">submitted</option>
+                    <option value="sent_external">sent_external</option>
+                    <option value="completed">completed</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="manualUrlBox">Contact URL</label>
+                <input id="manualUrlBox" type="url">
+              </div>
+              <div class="detail-actions">
+                <button class="btn" id="logManualBtn">Log Manual Outreach</button>
+              </div>
+              <div class="detail-grid compact">
+                <div>
+                  <label class="field-label" for="mergeTargetBox">Merge into contact id</label>
+                  <input id="mergeTargetBox" type="number" min="1">
+                </div>
+                <div class="merge-action">
+                  <button class="btn" id="mergeContactBtn">Merge Duplicate</button>
+                </div>
+              </div>
+              <div class="stack discovery-box">
+                <div class="hint">Discovery work now lives in the main Discovery Lab workbench with recent-run diagnostics and deeper search controls.</div>
+              </div>
+              <pre class="status-box" id="draftLintBox">Draft lint will appear here after a draft is generated or selected.</pre>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <pre class="status-box" id="statusBox">Choose an operation to update the workspace.</pre>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

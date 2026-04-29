@@ -4,178 +4,102 @@
 
 Adapt the existing local-first outreach CRM into an in-house CRM for a trash can cleaning business.
 
-The source app currently supports lead discovery, review queues, email drafts, response monitoring, timelines, and SQLite persistence. The target app should support customers, service addresses, routes, cleaning jobs, subscriptions, payment status, reminders, and customer history.
+The source app already has useful working pieces:
+
+- SQLite persistence
+- Python CLI
+- local browser UI
+- contact timelines
+- daily queues
+- email draft staging
+- reply syncing
+- tests
+- AI prompt structure
+
+The target app should support:
+
+- customers
+- service addresses
+- cleaning jobs
+- recurring subscriptions
+- Today Route
+- customer messages
+- payment status
+- customer history
 
 ## Product Principles
 
-- Local-first until the owner explicitly asks for hosted deployment.
-- Human-operated. Do not auto-send customer messages without review.
+- Local-first unless the owner asks for hosted deployment.
+- Human-operated. Do not auto-send messages.
 - Keep the first version simple and reliable.
-- Preserve data safety: no destructive migrations without tests and backup guidance.
-- Prefer small milestones over broad rewrites.
-- Keep the UI practical and dense enough for daily operations.
+- Preserve data safety.
+- Prefer small milestones over rewrites.
+- Reuse existing tests and patterns where practical.
 
-## Current App Concepts To Reuse
+## Concept Mapping
 
-| Existing concept | New CRM concept |
+| Existing outreach concept | Trash can cleaning CRM concept |
 | --- | --- |
 | contacts | customers |
-| organization | customer name or account name |
-| contact email | customer email |
-| source URL | lead source or customer signup source |
-| outreach_threads | customer service history or active service relationship |
+| organization | customer/account name |
+| source URL | lead source or signup source |
+| outreach_threads | service relationship/history |
 | outreach_touches | customer timeline events |
-| drafts | message drafts |
-| campaigns | service routes or marketing campaigns, depending on feature |
-| deal_tracker | sales/customer lifecycle tracker |
-| Today Queue | Today Route / Ops Queue |
+| drafts | customer message drafts |
+| campaigns | routes or marketing campaigns |
+| deal_tracker | customer lifecycle tracker |
+| Today Queue | Today Route |
 | Discovery Lab | Lead Intake |
 | Draft Studio | Message Center |
 | Response Monitor | Customer Replies |
 
-## Target CRM Modules
+## Target Modules
 
 ### Today Route
 
-Shows jobs scheduled today with:
-
-- customer name
-- service address
-- bin count
-- job type
-- route order
-- job status
-- payment status
-- notes and gate/access instructions
+Show scheduled jobs with customer, address, bin count, route order, status, payment status, notes, and quick actions.
 
 ### Customers
 
-Stores:
-
-- name
-- phone
-- email
-- billing address
-- service addresses
-- customer type: residential, HOA, commercial, municipal, other
-- lead source
-- lifecycle status
-- notes
+Store name, phone, email, billing address, service addresses, customer type, lead source, lifecycle status, and notes.
 
 ### Service Jobs
 
-Stores:
-
-- scheduled date
-- service window
-- service address
-- bin count
-- job type: one_time, recurring, initial_deep_clean, add_on, skipped, reservice
-- status: requested, quoted, scheduled, in_progress, completed, skipped, cancelled, no_show
-- crew/owner assignment
-- price
-- payment status
-- before/after photo references, optional later
-- internal notes
+Store scheduled date, service window, job type, status, bin count, price, payment status, completion time, and notes.
 
 ### Subscriptions
 
-Stores:
-
-- plan name
-- frequency: weekly, biweekly, monthly, quarterly
-- next service date
-- price per visit
-- active/paused/cancelled status
-- preferred service day
+Store frequency, next service date, preferred day, price per visit, and active/paused/cancelled status.
 
 ### Payments
 
-Start manual:
-
-- amount due
-- amount paid
-- payment status
-- payment method
-- invoice/reference number
-- paid date
-
-Integrations can come later.
+Start manual: amount due, amount paid, payment status, method, reference, due date, and paid date.
 
 ### Message Center
 
-Drafts customer messages for:
+Draft quote replies, booking confirmations, reminders, completion messages, weather delays, and payment follow-ups.
 
-- quote response
-- appointment confirmation
-- day-before reminder
-- job completed
-- payment follow-up
-- skipped weather/service delay
-- reactivation offer
+## Existing Files To Inspect First
+
+- `source-outreach-engine/README.md`
+- `source-outreach-engine/src/db.py`
+- `source-outreach-engine/src/cli.py`
+- `source-outreach-engine/src/ui_server.py`
+- `source-outreach-engine/src/ui_queries.py`
+- `source-outreach-engine/src/static/index.html`
+- `source-outreach-engine/src/static/app.js`
+- `source-outreach-engine/src/static/app.css`
+- `source-outreach-engine/prompts/`
+- `source-outreach-engine/tests/`
 
 ## Suggested First Milestone
 
-Milestone 1 should be mostly UI language and documentation:
+Rename visible UI language from outreach CRM to service CRM while keeping the database stable. This gives the owner something recognizable without risking schema breakage.
 
-- Rename visible UI text from outreach language to service CRM language.
-- Keep existing schema stable.
-- Add docs explaining which tables will later be migrated.
-- Add or update tests only where visible labels are tested.
-
-This creates a usable prototype without risking data loss.
-
-## Suggested Second Milestone
-
-Add new tables while keeping old tables intact:
-
-- `customers`
-- `service_addresses`
-- `service_jobs`
-- `subscriptions`
-- `payments`
-- `message_templates`
-
-Add migration tests and sample CSV imports.
-
-## Suggested Third Milestone
-
-Make Today Queue service-job driven:
-
-- Show upcoming jobs.
-- Add status transitions.
-- Add quick actions: complete, skip, reschedule, add note, mark paid.
-- Keep customer timeline updated.
-
-## Existing Files Worth Inspecting First
-
-In the current app, inspect these files before editing:
-
-- `outreach-engine/README.md`
-- `outreach-engine/src/db.py`
-- `outreach-engine/src/ui_server.py`
-- `outreach-engine/src/ui_queries.py`
-- `outreach-engine/src/static/index.html`
-- `outreach-engine/src/static/app.js`
-- `outreach-engine/src/static/app.css`
-- `outreach-engine/src/cli.py`
-- `outreach-engine/tests/`
-
-## Non-Goals For The First Version
-
-- Multi-user auth.
-- Mobile app.
-- Automatic SMS sending.
-- Payment processor integration.
-- Complex route optimization.
-- Hosted deployment.
-
-These can come after the owner can reliably run customers, jobs, and payments locally.
-
-## Acceptance Criteria For A Useful MVP
+## Acceptance Criteria For MVP
 
 - Owner can add and edit a customer.
-- Owner can add at least one service address per customer.
+- Owner can add at least one service address.
 - Owner can schedule a job.
 - Today Route shows jobs due today.
 - Owner can mark a job completed, skipped, cancelled, or rescheduled.
@@ -183,5 +107,4 @@ These can come after the owner can reliably run customers, jobs, and payments lo
 - Owner can track unpaid jobs.
 - CSV import works for customers and jobs.
 - Tests pass.
-- Private data is ignored by Git.
 

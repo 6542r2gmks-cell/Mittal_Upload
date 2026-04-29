@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+data/*.db
+data/draft_queue.csv
+data/review_results.csv
+data/new_targets.csv
+data/enriched_contacts.csv
+logs/*.log
+.DS_Store
+.venv/

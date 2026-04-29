@@ -1,0 +1,131 @@
+# IMAP connection details. Host and port can be set here or through the .env file.
+imap_host: ""
+imap_port: 993
+imap_username_env_var: IMAP_USERNAME
+imap_password_env_var: IMAP_PASSWORD
+
+# Adjust these per provider after running `python -m src.cli list-folders`.
+sent_folder: Sent
+drafts_folder: Drafts
+inbox_folder: INBOX
+
+cooldown_days_exact_email: 45
+cooldown_days_same_domain: 21
+cooldown_days_same_org: 30
+
+default_from_name: Taylor Bloomquist
+default_from_email_env_var: FROM_EMAIL
+llm_models:
+  - gemini:gemini-2.5-flash-lite
+  - gemini:gemini-2.5-flash
+  - groq:openai/gpt-oss-20b
+llm_models_reply_classification:
+  - groq:llama-3.1-8b-instant
+  - gemini:gemini-2.5-flash-lite
+  - gemini:gemini-2.5-flash
+llm_models_discovery:
+  - gemini:gemini-3.1-flash-lite
+  - gemini:gemini-2.5-flash-lite
+  - gemini:gemini-2.5-flash
+draft_output_dir: data/draft_eml
+log_file: logs/outreach-engine.log
+
+discovery_user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0 Safari/537.36 OutreachEngine/1.0"
+discovery_timeout_seconds: 12
+# Number of search-result pages to scan per keyword before URL filtering.
+discovery_search_result_pages: 3
+# Number of same-domain contact/about/media follow pages to inspect per result URL.
+discovery_follow_link_limit: 3
+discovery_max_pages_per_keyword: 8
+
+# Leave `discovery_allowed_domains` empty to allow broad discovery except blocked domains.
+discovery_allowed_domains: []
+discovery_blocked_domains:
+  - facebook.com
+  - instagram.com
+  - linkedin.com
+  - twitter.com
+  - x.com
+  - tiktok.com
+  - youtube.com
+  - pinterest.com
+  - login.gov
+  - accounts.google.com
+  - eventbrite.com
+  - indeed.com
+  - renewableenergyworld.com
+  - pv-magazine.com
+  - solarpowerworldonline.com
+  - windpowermonthly.com
+
+discovery_keywords_default:
+  - science museums Texas
+  - oil and gas magazines USA
+  - STEM influencer kids science
+
+# Discovery only inserts these explicit target types.
+discovery_allowed_subcategories:
+  - science_museum
+  - oil_gas_publication
+  - stem_influencer
+  - education
+  - oil_gas_advocacy
+  - government_energy
+
+# Discovery now requires a direct email before inserting a new row.
+discovery_require_email: true
+
+# Keep discovery credit-light. Only use the LLM after a lead is promoted into drafting.
+discovery_use_llm_relevance: false
+discovery_llm_daily_budget_requests: 25
+discovery_target_active_orgs: 75
+discovery_high_water_active_orgs: 90
+discovery_max_active_emails_per_org: 3
+
+# STEM influencer pages must show recent activity to count as a discovery.
+discovery_require_recent_influencers: true
+discovery_influencer_recent_days: 183
+
+plus_address_domains:
+  - gmail.com
+  - googlemail.com
+  - outlook.com
+  - hotmail.com
+  - live.com
+  - icloud.com
+  - yahoo.com
+
+# Shared mailbox providers are too broad for same-domain cooldown decisions.
+same_domain_review_excluded_domains:
+  - gmail.com
+  - googlemail.com
+  - outlook.com
+  - hotmail.com
+  - live.com
+  - icloud.com
+  - yahoo.com
+  - aol.com
+  - proton.me
+  - protonmail.com
+
+scoring_rules:
+  museum: 90
+  oil_gas_publication: 90
+  oil_museum: 92
+  science_museum: 88
+  childrens_museum: 88
+  stem_influencer: 70
+  education: 65
+  oil_gas_advocacy: 78
+  government_energy: 74
+  unknown: 40
+  boosts:
+    direct_email: 5
+    education_page: 4
+    media_page: 4
+    outreach_page: 4
+    texas_or_gulf: 3
+  penalties:
+    missing_email: -12
+    aggregator_source: -8
+    duplicate_org: -6
